@@ -4,8 +4,7 @@ declare(strict_types=1);
 define('APPROOT', dirname(__DIR__));
 define('URLROOT', 'http://localhost/project/public');
 
-// Development database settings. Move credentials outside the web root
-// and use environment-specific values before production deployment.
+// Development database settings. Keep production credentials outside Git.
 define('DB_HOST', 'localhost');
 define('DB_USER', 'tester');
 define('DB_PASS', 'testing123');
@@ -25,3 +24,5 @@ spl_autoload_register(static function (string $className): void {
         require_once $filename;
     }
 });
+
+require_once APPROOT . '/App/Helpers/functions.php';
