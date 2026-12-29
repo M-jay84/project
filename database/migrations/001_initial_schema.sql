@@ -422,7 +422,7 @@ CREATE TABLE IF NOT EXISTS provider_events (
     provider_event_id VARCHAR(190) NOT NULL,
     event_type VARCHAR(120) NOT NULL,
     processing_status VARCHAR(24) NOT NULL DEFAULT 'received',
-    payload JSON NULL,
+    payload_hash CHAR(64) NULL,
     received_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     processed_at DATETIME NULL,
     last_error TEXT NULL,
