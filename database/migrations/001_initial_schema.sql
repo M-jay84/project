@@ -159,6 +159,7 @@ CREATE TABLE IF NOT EXISTS content_items (
     KEY idx_content_type_status (content_type, status),
     KEY idx_content_author (author_id),
     KEY idx_content_reviewer (reviewer_id),
+    FULLTEXT KEY ft_content_search (title, summary, body),
     CONSTRAINT fk_content_author FOREIGN KEY (author_id) REFERENCES users (id) ON DELETE SET NULL,
     CONSTRAINT fk_content_reviewer FOREIGN KEY (reviewer_id) REFERENCES users (id) ON DELETE SET NULL,
     CONSTRAINT fk_content_featured_media FOREIGN KEY (featured_media_id) REFERENCES media (id) ON DELETE SET NULL
