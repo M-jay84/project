@@ -4,6 +4,10 @@ This document supplements the project overview in the root README. It defines cr
 
 ## 1. Application boundaries
 
+The shared database layer is `App/Libs/DB.php`. It exposes `DB::instance()` / `DB::connection()`, `DB::run()`, `DB::fetch()`, `DB::fetchAll()`, `DB::insert()` and `DB::transaction()`. Existing `run()`, last-insert-ID and explicit transaction methods remain supported. New multi-query writes should use `DB::transaction()` so exceptions trigger rollback.
+
+Database changes live in numbered SQL files under `database/migrations/` and are applied from the repository root with `php bin/migrate.php`. The runner records a SHA-256 checksum for each applied migration and refuses modified applied migrations. Add a new migration for every schema change. See [database/README.md](../database/README.md) for setup and operational notes.
+
 - Keep `public/` as the only web document root.
 - Keep controllers thin: validate the request, check permissions, call a service/model and select a view.
 - Keep database access in the existing PDO layer and purpose-specific repositories/models. Use prepared statements for all variable values.
