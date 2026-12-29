@@ -11,6 +11,11 @@ final class PasswordReset
         $email=trim($email);
         $user=DB::fetch("SELECT id,email,display_name FROM users WHERE email=? AND status='active' LIMIT 1",[$email]);
         if($user===null)return;
+        $recent=DB::fetch(
+            'SELECT COUNT(*) AS total FROM password_reset_tokens WHERE user_id=? AND created_at>=DATE_SUB(UTC_TIMESTAMP(),INTERVAL 1 HOUR)',
+            [(int)$user['id']]
+        );
+        if((int)($recent['total']??0)>=3)return;
 
         $token=rtrim(strtr(base64_encode(random_bytes(32)),'+/','-_'),'=');
         DB::run("UPDATE password_reset_tokens SET used_at=UTC_TIMESTAMP() WHERE user_id=? AND used_at IS NULL",[(int)$user['id']]);

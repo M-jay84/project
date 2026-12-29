@@ -1,0 +1,23 @@
+name: PHP syntax checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  php-lint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php-version: ['8.1', '8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: \${{ matrix.php-version }}
+          extensions: mbstring, pdo_mysql, fileinfo
+      - name: Check PHP syntax
+        run: find App bin public -type f -name '*.php' -print0 | xargs -0 -n1 php -l
