@@ -2,14 +2,16 @@
 declare(strict_types=1);
 
 define('APPROOT', dirname(__DIR__));
-define('URLROOT', 'http://localhost/project/public');
 
-// Development database settings. Keep production credentials outside Git.
-define('DB_HOST', 'localhost');
-define('DB_USER', 'tester');
-define('DB_PASS', 'testing123');
-define('DB_NAME', 'shop');
-define('DB_CHAR', 'utf8mb4');
+$appConfig = require APPROOT . '/App/Config/app.php';
+define('URLROOT', $appConfig['url']);
+
+$dbConfig = require APPROOT . '/App/Config/database.php';
+define('DB_HOST', $dbConfig['host']);
+define('DB_USER', $dbConfig['user']);
+define('DB_PASS', $dbConfig['pass']);
+define('DB_NAME', $dbConfig['name']);
+define('DB_CHAR', $dbConfig['charset']);
 
 spl_autoload_register(static function (string $className): void {
     $prefix = 'App\\';
@@ -24,5 +26,20 @@ spl_autoload_register(static function (string $className): void {
         require_once $filename;
     }
 });
+
+// Set safe session-cookie defaults before starting the session.
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    $https = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => $https,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+
+    session_start();
+}
 
 require_once APPROOT . '/App/Helpers/functions.php';
