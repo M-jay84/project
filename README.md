@@ -351,3 +351,14 @@ The foundation is ready when:
 7. Backups, security, privacy and operational documentation are in place.
 
 At that point, content production and publishing can become the main ongoing work.
+
+
+## Supporting project documents
+
+Use these documents alongside this overview:
+
+- [`docs/TECHNICAL_ARCHITECTURE.md`](docs/TECHNICAL_ARCHITECTURE.md) — application boundaries, PDO/configuration, content lifecycle, uploads, permissions, payments, integrations, scheduled jobs, privacy, testing and delivery sequence.
+- [`docs/SETUP_CHECKLIST.md`](docs/SETUP_CHECKLIST.md) — practical foundation, implementation and launch-readiness checklist.
+- [`docs/ACCOUNT_REGISTER_TEMPLATE.md`](docs/ACCOUNT_REGISTER_TEMPLATE.md) — template for tracking external services, ownership and setup status. Keep the completed register private and never record credentials in Git.
+
+The database configuration reads credentials from server environment variables. Configure `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, optional `DB_CHAR` and `APP_URL` in each environment. Do not commit live credentials.
