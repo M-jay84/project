@@ -31,8 +31,7 @@ class Router
             return;
         }
 
-        $params = array_values(array_slice($url, 2));
-        call_user_func_array([$controller, $method], $params);
+        call_user_func_array([$controller, $method], array_values(array_slice($url, 2)));
     }
 
     protected function getUrl(): array
@@ -49,6 +48,6 @@ class Router
     protected function notFound(): void
     {
         http_response_code(404);
-        echo 'Page not found';
+        view('Errors/404');
     }
 }
