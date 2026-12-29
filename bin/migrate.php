@@ -1,10 +1,6 @@
 <?php
 declare(strict_types=1);
 
-use App\Libs\DB;
-use PDO;
-use RuntimeException;
-
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit("Not found.\n");
@@ -13,7 +9,7 @@ if (PHP_SAPI !== 'cli') {
 require_once dirname(__DIR__) . '/App/Libs/DB.php';
 
 try {
-    $pdo = \\App\\Libs\\DB::instance();
+    $pdo = \App\Libs\DB::instance();
 
     $pdo->exec(
         "CREATE TABLE IF NOT EXISTS schema_migrations (
@@ -66,9 +62,7 @@ try {
 
         // Migration files use ordinary SQL statements and do not contain
         // stored procedures or semicolons inside string literals.
-        $statements = explode(';', $sql);
-
-        foreach ($statements as $statement) {
+        foreach (explode(';', $sql) as $statement) {
             $statement = trim($statement);
 
             if ($statement !== '') {
