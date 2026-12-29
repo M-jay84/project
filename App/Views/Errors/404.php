@@ -1,0 +1,5 @@
+<section>
+    <h1>Page not found</h1>
+    <p>The page you requested could not be found.</p>
+    <p><a href="<?= e(url()) ?>">Return home</a></p>
+</section>
