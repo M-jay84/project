@@ -1,5 +1,5 @@
 <?php declare(strict_types=1); ?>
-<section class="admin-page"><div class="page-heading"><div><h1><?= $editing?'Edit content':'Create content' ?></h1><p>Save as a draft, then submit it for review when ready.</p></div><a href="<?= e(url('content')) ?>">Back to content</a></div>
+<section class="admin-page"><div class="page-heading"><div><h1><?= $editing?'Edit content':'Create content' ?></h1><p>Save as a draft, then submit it for review when ready.</p></div><div><?php if($editing): ?><a href="<?= e(url('content/preview/'.$content['id'])) ?>">Preview</a> · <a href="<?= e(url('content/history/'.$content['id'])) ?>">Revision history</a> · <?php endif; ?><a href="<?= e(url('content')) ?>">Back to content</a> · <a href="<?= e(url('taxonomy')) ?>">Manage topics/categories</a></div></div>
 <?php if(!empty($flashError)): ?><p class="notice notice-error"><?= e($flashError) ?></p><?php endif; ?>
 <form method="post" action="<?= e(url('content/save')) ?>" class="admin-card content-form"><?= csrf_field() ?>
 <?php if($editing): ?><input type="hidden" name="id" value="<?= e($content['id']) ?>"><?php endif; ?>

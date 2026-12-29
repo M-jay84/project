@@ -8,7 +8,10 @@
 <select name="status"><option value="">All statuses</option><?php foreach(['draft','in_review','approved','scheduled','published','archived'] as $option): ?><option value="<?= e($option) ?>" <?= $status===$option?'selected':'' ?>><?= e(ucfirst(str_replace('_',' ',$option))) ?></option><?php endforeach; ?></select><button type="submit">Filter</button></form>
 <section class="admin-card"><div class="table-wrap"><table><thead><tr><th>Title</th><th>Section</th><th>Type</th><th>Status</th><th>Author</th><th>Updated</th><th>Actions</th></tr></thead><tbody>
 <?php foreach($items as $item): ?><tr><td><?= e($item['title']) ?></td><td><?= e($item['section']) ?></td><td><?= e(str_replace('_',' ',$item['content_type'])) ?></td><td><span class="status status-<?= e($item['status']) ?>"><?= e(str_replace('_',' ',$item['status'])) ?></span></td><td><?= e($item['author_name']??'—') ?></td><td><?= e($item['updated_at']) ?></td><td class="action-cell">
+<a href="<?= e(url('content/preview/'.$item['id'])) ?>">Preview</a>
+<?php if(\App\Libs\Auth::can('content.view')): ?><a href="<?= e(url('content/history/'.$item['id'])) ?>">History</a><?php endif; ?>
 <?php if(\App\Libs\Auth::can('content.edit')): ?><a href="<?= e(url('content/edit/'.$item['id'])) ?>">Edit</a><?php endif; ?>
+<?php if($canCreate): ?><form method="post" action="<?= e(url('content/duplicate/'.$item['id'])) ?>"><?= csrf_field() ?><button type="submit" class="text-action">Duplicate</button></form><?php endif; ?>
 <?php
 $actions=[];
 if($canReview&&$item['status']==='in_review')$actions[]=['approve','Approve'];
