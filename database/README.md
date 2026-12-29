@@ -64,10 +64,10 @@ The newsletter contact model is intended for adult subscribers and parent/guardi
 
 ## PDO usage
 
-The shared class is App\\Libs\\DB:
+The shared class is App\Libs\DB:
 
 ```php
-use App\\Libs\\DB;
+use App\Libs\DB;
 
 $article = DB::fetch(
     'SELECT id, title FROM content_items WHERE id = :id LIMIT 1',
