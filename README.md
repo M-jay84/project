@@ -364,3 +364,8 @@ Use these documents alongside this overview:
 - [`docs/ACCOUNT_REGISTER_TEMPLATE.md`](docs/ACCOUNT_REGISTER_TEMPLATE.md) — template for tracking external services, ownership and setup status. Keep the completed register private and never record credentials in Git.
 
 The database configuration reads credentials from server environment variables. Configure `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, optional `DB_CHAR` and `APP_URL` in each environment. Do not commit live credentials.
+
+
+## Administration and CMS
+
+The staff login, admin dashboard, staff account management, content workflow and private image upload are documented in [docs/ADMIN_AND_CMS.md](docs/ADMIN_AND_CMS.md). Provision the first administrator with `bin/create-admin.php` after running the migrations. There is no public staff registration.
