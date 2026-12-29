@@ -1,17 +1,8 @@
 <?php
 declare(strict_types=1);
-
 namespace App\Controllers;
-
 class Media
 {
-    public function index(...$params): void
-    {
-        require APPROOT . '/App/Methods/Media/index.php';
-    }
-
-    public function view(...$params): void
-    {
-        require APPROOT . '/App/Methods/Media/view.php';
-    }
+    public function index(): void { require APPROOT . '/App/Methods/Media/index.php'; }
+    public function upload(): void { require APPROOT . '/App/Methods/Media/upload.php'; }
 }
