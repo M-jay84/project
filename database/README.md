@@ -3,7 +3,7 @@
 ## Requirements
 
 - MySQL 8.0+ or MariaDB 10.6+.
-- PHP CLI with the PDO and PDO MySQL extensions enabled.
+- PHP 8.1+ CLI with the PDO and PDO MySQL extensions enabled.
 - A database and database user created by the hosting administrator.
 
 Use a dedicated database user with access only to this application's database. Do not use the MySQL root account for the running website.
