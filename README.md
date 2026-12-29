@@ -358,6 +358,7 @@ At that point, content production and publishing can become the main ongoing wor
 Use these documents alongside this overview:
 
 - [`docs/IMPLEMENTATION_ROADMAP.md`](docs/IMPLEMENTATION_ROADMAP.md) — the six-stage build plan covering schema, PDO foundation, authentication/admin, CMS, adult and children's layouts, and commercial/publishing integrations.
+- [`database/README.md`](database/README.md) — database requirements, migration command, schema overview and PDO usage.
 - [`docs/TECHNICAL_ARCHITECTURE.md`](docs/TECHNICAL_ARCHITECTURE.md) — application boundaries, PDO/configuration, content lifecycle, uploads, permissions, payments, integrations, scheduled jobs, privacy, testing and delivery sequence.
 - [`docs/SETUP_CHECKLIST.md`](docs/SETUP_CHECKLIST.md) — practical foundation, implementation and launch-readiness checklist.
 - [`docs/ACCOUNT_REGISTER_TEMPLATE.md`](docs/ACCOUNT_REGISTER_TEMPLATE.md) — template for tracking external services, ownership and setup status. Keep the completed register private and never record credentials in Git.
