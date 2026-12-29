@@ -7,4 +7,4 @@
 <form method="post" action="<?= e(url('auth/login')) ?>"><?= csrf_field() ?>
 <label for="identity">Username or email</label><input id="identity" name="identity" type="text" autocomplete="username" required maxlength="190">
 <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
-<button type="submit">Sign in</button></form></main></body></html>
+<button type="submit">Sign in</button></form><p><a href="<?= e(url('auth/forgot')) ?>">Forgot your password?</a></p></main></body></html>

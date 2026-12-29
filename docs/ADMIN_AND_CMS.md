@@ -12,7 +12,7 @@ Remove-Item Env:ADMIN_PASSWORD
 
 Use a unique password of at least 12 characters. The password is supplied through the process environment, not as a command-line argument. The command refuses to create a second initial administrator. Create further staff accounts in the admin area.
 
-Staff sign in at /auth/login. The dashboard is /admin. Roles and permissions are seeded by migration 002 and checked on the server for each protected route and action.
+Staff sign in at /auth/login. The dashboard is /admin. Password reset tokens are single-use and expire after 30 minutes; configure MAIL_FROM and PHP mail delivery before relying on email resets. Roles and permissions are seeded by migration 002 and checked on the server for each protected route and action.
 
 ## Roles
 
@@ -28,7 +28,7 @@ Assign the least privilege required. Disabled staff accounts cannot sign in.
 1. Create a draft at /content/create.
 2. Choose adult or children's section and content type.
 3. Add summary, body, SEO fields, featured image, topics, categories and tags.
-4. Add source references one per line using Title | URL.
+4. Add source references one per line using Title | URL. Add topics and section-specific categories through the Topics & Categories admin page.
 5. Record rights status, licence, rights holder and attribution.
 6. Save the draft and submit it for review.
 7. A reviewer approves it. A user with content.publish then publishes it.
