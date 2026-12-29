@@ -102,7 +102,7 @@ final class DB
      *
      * @param array<int|string, mixed> $args
      */
-    public static function insert(string $sql, array $args = []): string
+    public static function insert(string $sql, array $args = []): string|false
     {
         self::run($sql, $args);
 
