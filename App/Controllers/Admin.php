@@ -7,4 +7,5 @@ class Admin
     public function users(): void { require APPROOT . '/App/Methods/Admin/users.php'; }
     public function createUser(): void { require APPROOT . '/App/Methods/Admin/createUser.php'; }
     public function toggleUser($id): void { require APPROOT . '/App/Methods/Admin/toggleUser.php'; }
+    public function audit(): void { require APPROOT . '/App/Methods/Admin/audit.php'; }
 }

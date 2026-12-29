@@ -60,7 +60,7 @@ final class ContentManager
         });
     }
 
-    public static function changeStatus(int $id, string $action, int $userId): void
+    public static function changeStatus(int $id, string $action, int $userId, ?string $scheduledAt = null): void
     {
         $row = DB::fetch('SELECT id,status FROM content_items WHERE id=?', [$id]);
         if ($row === null) throw new InvalidArgumentException('Content record not found.');
@@ -76,6 +76,17 @@ final class ContentManager
             case 'publish':
                 if (!in_array($row['status'], ['approved','scheduled'], true)) throw new InvalidArgumentException('Content must be approved before publication.');
                 DB::run("UPDATE content_items SET status='published', published_at=UTC_TIMESTAMP(), scheduled_at=NULL WHERE id=?", [$id]);
+                break;
+            case 'schedule':
+                if ($row['status'] !== 'approved') throw new InvalidArgumentException('Only approved content can be scheduled.');
+                $timezone = new \DateTimeZone((string)(getenv('APP_TIMEZONE') ?: 'UTC'));
+                $date = \DateTimeImmutable::createFromFormat('Y-m-d\\TH:i', (string)$scheduledAt, $timezone);
+                $errors = \DateTimeImmutable::getLastErrors();
+                if (!$date || ($errors !== false && ($errors['warning_count'] > 0 || $errors['error_count'] > 0)) || $date <= new \DateTimeImmutable('now', $timezone)) {
+                    throw new InvalidArgumentException('Choose a valid future publication date and time.');
+                }
+                $utcDate = $date->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d H:i:s');
+                DB::run("UPDATE content_items SET status='scheduled', scheduled_at=? WHERE id=?", [$utcDate, $id]);
                 break;
             case 'archive':
                 DB::run("UPDATE content_items SET status='archived', scheduled_at=NULL WHERE id=?", [$id]);

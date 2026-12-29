@@ -369,3 +369,5 @@ The database configuration reads credentials from server environment variables. 
 ## Administration and CMS
 
 The staff login, admin dashboard, staff account management, content workflow and private image upload are documented in [docs/ADMIN_AND_CMS.md](docs/ADMIN_AND_CMS.md). Provision the first administrator with `bin/create-admin.php` after running the migrations. There is no public staff registration.
+
+Scheduled publishing uses `bin/publish-scheduled.php`; configure it as a recurring CLI task after testing. See docs/ADMIN_AND_CMS.md for setup details.

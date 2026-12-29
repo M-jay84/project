@@ -50,3 +50,19 @@ The current media phase records uploads and allows them to be selected as featur
 - Back up the database and private media together.
 - Password-reset email delivery and administrator two-factor authentication remain to be connected to a selected provider.
 - Review children's privacy and content approval requirements before launch.
+
+## Scheduled publication
+
+Approved content can be scheduled from the content list. Set APP_TIMEZONE to the timezone used by the admin team; it defaults to UTC. The scheduling form accepts local wall-clock time in that configured timezone and stores the converted UTC timestamp.
+
+Run the scheduled publisher from a hosting cron task or Windows Task Scheduler, for example every minute:
+
+```text
+php bin/publish-scheduled.php
+```
+
+The command is CLI-only, safely publishes due scheduled items and writes an audit record. Test the task on staging before enabling it in production.
+
+## Audit log
+
+Staff with the audit.view permission can review the latest 200 sign-ins and administrative events at /admin/audit. IP addresses are not stored in the audit log; the schema stores a one-way hash.

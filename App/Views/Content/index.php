@@ -18,6 +18,7 @@ if($canArchive&&$item['status']!=='archived')$actions[]=['archive','Archive'];
 if($canArchive&&$item['status']==='archived')$actions[]=['restore','Restore'];
 ?>
 <?php foreach($actions as [$action,$label]): ?><form method="post" action="<?= e(url('content/action/'.$item['id'].'/'.$action)) ?>"><?= csrf_field() ?><button type="submit" class="text-action"><?= e($label) ?></button></form><?php endforeach; ?>
+<?php if($canPublish&&$item['status']==='approved'): ?><form method="post" action="<?= e(url('content/action/'.$item['id'].'/schedule')) ?>"><?= csrf_field() ?><input type="datetime-local" name="scheduled_at" required aria-label="Schedule publication time"><button type="submit" class="text-action">Schedule</button></form><?php endif; ?>
 </td></tr><?php endforeach; ?>
 <?php if($items===[]): ?><tr><td colspan="7">No matching content found.</td></tr><?php endif; ?>
 </tbody></table></div></section></section>
