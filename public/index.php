@@ -1,6 +1,6 @@
 <?php
-use App\Libs\Router;
+declare(strict_types=1);
 
-require('../App/init.php');
+require_once dirname(__DIR__) . '/App/init.php';
 
-$router = new Router();
+$router = new App\Libs\Router();
