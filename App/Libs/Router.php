@@ -1,59 +1,54 @@
 <?php
+declare(strict_types=1);
 
 namespace App\Libs;
 
-/*
-* Run App From URL Params
-* Examaple domain/controller/method/param
-*/
 class Router
 {
-    protected $currentController = 'Home';
-    protected $currentMethod;
-    protected $params = [];
-
     public function __construct()
     {
-        // Get Url
         $url = $this->getUrl();
+        $controllerName = empty($url[0]) ? 'Home' : ucfirst(strtolower($url[0]));
+        $controllerFile = APPROOT . '/App/Controllers/' . $controllerName . '.php';
 
-        // Get Controller
-        $this->currentController = empty($url[0]) ? 'Home' : ucwords($url[0]);
-        unset($url[0]);
-
-        // Get Controller
-        if (file_exists('../App/Controllers/' . $this->currentController . '.php')) {
-            $namespace = "App\\Controllers\\" . $this->currentController;
-        } else {
-            die('Page not found');
-        }
-   
-        // Instantiate the current controller
-        $this->currentController = new $namespace;
-
-        // Get Method
-        if (isset($url[1]) && method_exists($this->currentController, $url[1])) {
-            $this->currentMethod = $url[1];
-            unset($url[1]);
-        } else {
-            $this->currentMethod = 'index';
+        if (!is_file($controllerFile)) {
+            $this->notFound();
+            return;
         }
 
-        // Get params - Any values left over in url are params
-        $this->params = $url ? array_values($url) : [];
+        $controllerClass = 'App\\Controllers\\' . $controllerName;
+        $controller = new $controllerClass();
+        $method = $url[1] ?? 'index';
 
-        // Call a callback with an array of parameters
-        call_user_func_array([$this->currentController, $this->currentMethod], $this->params);
+        if (!method_exists($controller, $method)) {
+            $this->notFound();
+            return;
+        }
+
+        $reflection = new \ReflectionMethod($controller, $method);
+        if (!$reflection->isPublic() || $reflection->isStatic() || str_starts_with($method, '__')) {
+            $this->notFound();
+            return;
+        }
+
+        $params = array_values(array_slice($url, 2));
+        call_user_func_array([$controller, $method], $params);
     }
 
-    // Construct URL From $_GET['url']
-    public function getUrl()
+    protected function getUrl(): array
     {
-        if (isset($_GET['url'])) {
-            $url = rtrim($_GET['url'], '/');
-            $url = filter_var($url, FILTER_SANITIZE_URL);
-            $url = explode('/', $url);
-            return $url;
+        $url = $_GET['url'] ?? '';
+        if (!is_string($url) || $url === '') {
+            return [];
         }
+
+        $url = filter_var($url, FILTER_SANITIZE_URL);
+        return array_values(array_filter(explode('/', trim($url, '/')), 'strlen'));
+    }
+
+    protected function notFound(): void
+    {
+        http_response_code(404);
+        echo 'Page not found';
     }
 }
