@@ -13,7 +13,7 @@ if (PHP_SAPI !== 'cli') {
 require_once dirname(__DIR__) . '/App/Libs/DB.php';
 
 try {
-    $pdo = DB::instance();
+    $pdo = \\App\\Libs\\DB::instance();
 
     $pdo->exec(
         "CREATE TABLE IF NOT EXISTS schema_migrations (
