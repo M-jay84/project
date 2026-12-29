@@ -112,6 +112,27 @@ CREATE TABLE IF NOT EXISTS tags (
     UNIQUE KEY uq_tags_slug (slug)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS media (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    section VARCHAR(20) NOT NULL DEFAULT 'adult',
+    media_type VARCHAR(30) NOT NULL,
+    storage_disk VARCHAR(30) NOT NULL DEFAULT 'private',
+    storage_path VARCHAR(500) NOT NULL,
+    original_name VARCHAR(255) NOT NULL,
+    mime_type VARCHAR(150) NOT NULL,
+    file_size BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    width INT UNSIGNED NULL,
+    height INT UNSIGNED NULL,
+    alt_text VARCHAR(500) NULL,
+    caption TEXT NULL,
+    uploaded_by BIGINT UNSIGNED NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY idx_media_section_type (section, media_type),
+    KEY idx_media_uploaded_by (uploaded_by),
+    CONSTRAINT fk_media_uploader FOREIGN KEY (uploaded_by) REFERENCES users (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS content_items (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     section VARCHAR(20) NOT NULL DEFAULT 'adult',
@@ -139,7 +160,8 @@ CREATE TABLE IF NOT EXISTS content_items (
     KEY idx_content_author (author_id),
     KEY idx_content_reviewer (reviewer_id),
     CONSTRAINT fk_content_author FOREIGN KEY (author_id) REFERENCES users (id) ON DELETE SET NULL,
-    CONSTRAINT fk_content_reviewer FOREIGN KEY (reviewer_id) REFERENCES users (id) ON DELETE SET NULL
+    CONSTRAINT fk_content_reviewer FOREIGN KEY (reviewer_id) REFERENCES users (id) ON DELETE SET NULL,
+    CONSTRAINT fk_content_featured_media FOREIGN KEY (featured_media_id) REFERENCES media (id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS content_revisions (
@@ -193,30 +215,6 @@ CREATE TABLE IF NOT EXISTS content_tags (
     CONSTRAINT fk_content_tags_content FOREIGN KEY (content_id) REFERENCES content_items (id) ON DELETE CASCADE,
     CONSTRAINT fk_content_tags_tag FOREIGN KEY (tag_id) REFERENCES tags (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE IF NOT EXISTS media (
-    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-    section VARCHAR(20) NOT NULL DEFAULT 'adult',
-    media_type VARCHAR(30) NOT NULL,
-    storage_disk VARCHAR(30) NOT NULL DEFAULT 'private',
-    storage_path VARCHAR(500) NOT NULL,
-    original_name VARCHAR(255) NOT NULL,
-    mime_type VARCHAR(150) NOT NULL,
-    file_size BIGINT UNSIGNED NOT NULL DEFAULT 0,
-    width INT UNSIGNED NULL,
-    height INT UNSIGNED NULL,
-    alt_text VARCHAR(500) NULL,
-    caption TEXT NULL,
-    uploaded_by BIGINT UNSIGNED NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (id),
-    KEY idx_media_section_type (section, media_type),
-    KEY idx_media_uploaded_by (uploaded_by),
-    CONSTRAINT fk_media_uploader FOREIGN KEY (uploaded_by) REFERENCES users (id) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-ALTER TABLE content_items
-    ADD COLUMN IF NOT EXISTS featured_media_id BIGINT UNSIGNED NULL;
 
 CREATE TABLE IF NOT EXISTS sources (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -545,8 +543,3 @@ CREATE TABLE IF NOT EXISTS download_tokens (
     CONSTRAINT fk_download_tokens_order_item FOREIGN KEY (order_item_id) REFERENCES order_items (id) ON DELETE SET NULL,
     CONSTRAINT fk_download_tokens_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- Link the featured image after the media table exists.
-ALTER TABLE content_items
-    ADD CONSTRAINT fk_content_featured_media
-    FOREIGN KEY (featured_media_id) REFERENCES media (id) ON DELETE SET NULL;
