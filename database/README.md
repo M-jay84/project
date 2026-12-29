@@ -79,7 +79,7 @@ $articles = DB::fetchAll(
     ['section' => 'adult']
 );
 
-DB::transaction(static function (\\PDO $pdo): void {
+DB::transaction(static function (\PDO $pdo): void {
     $statement = $pdo->prepare(
         'UPDATE content_items SET status = :status WHERE id = :id'
     );
