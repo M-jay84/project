@@ -22,6 +22,12 @@ Set these variables in the PHP/server environment:
 
 The application reads these values through App/Config/database.php. Do not put production passwords in Git or in a public directory.
 
+Check the PDO connection without exposing credentials:
+
+```sh
+php bin/check-db.php
+```
+
 ## Apply migrations
 
 From the repository root, run:
