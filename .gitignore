@@ -1,0 +1,30 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and runtime data
+/logs/
+/storage/
+/tmp/
+/cache/
+*.log
+
+# User uploads and generated private files
+/public/uploads/
+/public/storage/
+/private-uploads/
+
+# Local editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Dependencies and test output
+/vendor/
+/node_modules/
+/coverage/
+.phpunit.cache/
