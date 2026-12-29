@@ -47,14 +47,14 @@ MySQL commits many DDL statements automatically. If a migration fails part-way t
 
 The first migration creates the core structure for:
 
-- Staff users, roles, permissions, password-reset tokens and login attempts.
+- Staff users, roles, permissions, password-reset tokens and login attempts. The second migration seeds administrator, editor, reviewer and read-only roles plus their initial permission sets; it does not create a default admin account.
 - Topics, categories, tags and adult/children's content records.
 - Content revisions, relationships and featured media.
 - Media metadata, sources, citations and rights records.
 - Site settings and administrative audit logs.
 - Products, protected product files, orders, order items and payments.
 - Membership plans, subscriptions and entitlements.
-- Idempotent provider webhook event records.
+- Idempotent provider webhook event records using provider event IDs and payload hashes rather than storing full webhook payloads.
 - Newsletter contacts/consents and campaign records.
 - External distribution records.
 - Disabled-by-default advertising slots and campaigns.
