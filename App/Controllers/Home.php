@@ -1,21 +1,22 @@
 <?php
+declare(strict_types=1);
 
 namespace App\Controllers;
 
-/*
-* Default Controller (Home Page)
-*/
 class Home
 {
-
-    // Admincp Default Page
-    public function index()
+    public function index(): void
     {
-        // include home.php
+        require APPROOT . '/App/Methods/Home/index.php';
     }
-    // Admincp Default Page
-    public function test()
+
+    public function about(): void
     {
-        // include test.php
+        require APPROOT . '/App/Methods/Home/about.php';
+    }
+
+    public function contact(): void
+    {
+        require APPROOT . '/App/Methods/Home/contact.php';
     }
 }
