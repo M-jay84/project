@@ -2,6 +2,8 @@
 
 Tick items only after they have actually been completed and tested.
 
+The implementation sequence and completion gates are defined in [IMPLEMENTATION_ROADMAP.md](IMPLEMENTATION_ROADMAP.md). Use that document as the build order; this checklist is the operational and launch-readiness companion.
+
 ## A. Ownership and identity
 - [ ] Confirm project name and domain.
 - [ ] Confirm adult/legal ownership arrangements for domain, hosting, payments and platform accounts.
