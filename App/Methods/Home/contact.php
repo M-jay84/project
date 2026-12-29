@@ -1,4 +1,4 @@
 <?php
 declare(strict_types=1);
 
-view('Pages/contact', ['pageTitle' => 'Contact']);
+// Home::contact action. Add page logic here.
