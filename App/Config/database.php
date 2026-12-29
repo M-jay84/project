@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-// Set these environment variables on the server in production.
-// The fallback values are for the existing local development setup only.
+// Configure these values as server environment variables.
+// Never commit production credentials or place secrets in the public web root.
 return [
-    'host' => (string) (getenv('DB_HOST') ?: 'localhost'),
-    'user' => (string) (getenv('DB_USER') ?: 'tester'),
-    'pass' => (string) (getenv('DB_PASS') ?: 'testing123'),
-    'name' => (string) (getenv('DB_NAME') ?: 'shop'),
+    'host' => (string) (getenv('DB_HOST') ?: '127.0.0.1'),
+    'user' => (string) (getenv('DB_USER') ?: ''),
+    'pass' => (string) (getenv('DB_PASS') ?: ''),
+    'name' => (string) (getenv('DB_NAME') ?: ''),
     'charset' => (string) (getenv('DB_CHAR') ?: 'utf8mb4'),
 ];
