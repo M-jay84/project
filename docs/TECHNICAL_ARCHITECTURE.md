@@ -113,3 +113,20 @@ Review applicable UK privacy, consumer, advertising, accessibility and children'
 10. Advertising, print-on-demand, affiliates and sponsorship extensions.
 
 This sequence produces a useful content platform before adding every commercial integration. It also keeps future services possible without building unused complexity too early.
+
+
+## 12. Public website and commercial modules
+
+The public content repository is `App/Libs/PublicContent.php`. It applies the adult/kids section and published-state filters in every query. Public templates escape body content as text; rich HTML is not executed. Public image delivery uses `/media/view/{id}` and checks that the image belongs to published content before reading from private storage.
+
+The shop is adult-section only. Product files are private PDF, EPUB or ZIP documents. Download access is granted only through a hashed, expiring token linked to an order item, a paid order and a successful payment record. The Stripe webhook endpoint accepts signed test-mode checkout completion events only; it checks the provider amount and currency against the order and records the provider event idempotently. No card data is stored and this increment does not create checkout sessions.
+
+Newsletter signups are adult-only and remain pending until the email confirmation token is used. Unsubscribe tokens are separate and can withdraw consent. External distribution items are prepared and approved in the admin queue but are not sent to external providers. Membership plans are catalogue records only; subscription checkout and entitlement lifecycle processing are not active.
+
+Environment variables used by the integrations:
+- `MAIL_FROM`: validated sender address for confirmation and download emails; configure PHP mail delivery or replace it with a provider adapter.
+- `STRIPE_WEBHOOK_SECRET`: Stripe test-mode webhook signing secret. The handler rejects events marked as live mode.
+- `APP_URL`: full public base URL, used when constructing links.
+- `SITE_NAME`: optional public site label.
+
+Never commit provider credentials. Do not enable live payments until an eligible account holder completes the provider's onboarding and the full payment/refund/subscription test suite is in place.

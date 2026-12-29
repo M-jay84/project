@@ -1,0 +1,1 @@
+<section class="page-intro"><h1>Unsubscribe</h1><p>Confirm that you want to stop receiving this newsletter.</p><form method="post" action="<?= e(url('newsletter/unsubscribe')) ?>"><?= csrf_field() ?><input type="hidden" name="token" value="<?= e($token) ?>"><button type="submit">Unsubscribe me</button></form></section>

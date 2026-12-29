@@ -17,7 +17,7 @@ jobs:
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: \${{ matrix.php-version }}
+          php-version: ${{ matrix.php-version }}
           extensions: mbstring, pdo_mysql, fileinfo
       - name: Check PHP syntax
         run: find App bin public -type f -name '*.php' -print0 | xargs -0 -n1 php -l

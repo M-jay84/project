@@ -249,3 +249,36 @@ The platform is ready for routine publishing when all six stages have passed the
 ## Working rule
 
 Implement one stage at a time. Commit working increments, include migration and test changes with the feature they support, and update this document as each completion check is verified. A planned feature is not complete merely because its table, route or placeholder screen exists.
+
+
+## Implementation status — December 2026
+
+The initial implementation of stages 5 and 6 has been added to the repository. This is a development increment, not a claim that all completion checks or external provider integrations have passed.
+
+### Stage 5 implemented foundations
+- Adult homepage, article list/search, article detail, books, topics and category pages read from published CMS records.
+- Separate `/kids/` homepage, article, topic, category and search pages use a dedicated layout and section-filtered repository queries.
+- Responsive adult and children's stylesheets, keyboard-operable mobile navigation, skip links and reduced-motion support.
+- Escaped content output, source lists, related content, canonical metadata, Open Graph basics and an XML sitemap.
+- Public image delivery checks that the image is attached to published content; private originals remain outside the document root.
+
+### Stage 6 implemented foundations
+- Adult-only product catalogue, admin product management and private PDF/EPUB/ZIP upload.
+- Membership plan administration and public plan listing; checkout is not enabled.
+- Stripe webhook signature verification, event idempotency, order amount/currency matching and test-mode-only checkout completion handling.
+- Expiring, limited-use download tokens and a protected download endpoint that checks paid order/payment records.
+- Adult newsletter double opt-in and unsubscribe token workflow; campaign draft records.
+- External distribution draft/approval/pause queue; it does not publish to Buffer or YouTube.
+- Advertising tables remain disabled by default and no advertising code is shown in the children's area.
+
+### Not yet complete / must be tested
+- Run migration 003 and verify all migrations on the actual MySQL/MariaDB installation.
+- Test public routes and section isolation with real adult and children's published records.
+- Test product upload, test-mode webhook events, paid order matching, duplicate events and protected downloads.
+- Configure mail delivery and verify confirmation/unsubscribe emails.
+- Add provider-specific Buffer, YouTube and newsletter adapters; configure print-on-demand and book-export workflows if required.
+- Implement subscription lifecycle events, membership entitlements, refunds, cancellations and reconciliation before any live payment use.
+- Add ad provider controls, analytics and operational reporting only after privacy and eligibility review.
+- Run accessibility, responsive, privacy, rights and security reviews.
+
+Do not enable live payments or real provider publishing from this increment. Payment-provider onboarding and any live transaction setup must be handled by an eligible account holder. Children's areas must remain free of direct purchase flows, behavioural advertising and child email signup.

@@ -1,24 +1,2 @@
-<?php
-declare(strict_types=1);
-$pageTitle = $pageTitle ?? 'Kids';
-?>
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($pageTitle) ?></title>
-    <link rel="stylesheet" href="<?= e(asset('css/kids.css')) ?>">
-</head>
-<body class="kids-site">
-    <header>
-        <a href="<?= e(url('kids')) ?>">Kids Home</a>
-    </header>
-    <main>
-        <?= $content ?>
-    </main>
-    <footer>
-        <p>&copy; <?= date('Y') ?> Our Website</p>
-    </footer>
-</body>
-</html>
+<?php declare(strict_types=1);$pageTitle=$pageTitle??'Kids Corner';$canonicalPath=is_string($_GET['url']??null)?trim(filter_var($_GET['url'],FILTER_SANITIZE_URL),'/'):'kids';$canonicalUrl=$canonicalUrl??url($canonicalPath); ?>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?= e($pageTitle) ?> | Kids Corner</title><meta name="description" content="Stories, activities and things to explore with a parent or carer."><link rel="canonical" href="<?= e($canonicalUrl??url('kids')) ?>"><link rel="stylesheet" href="<?= e(asset('css/kids.css')) ?>"><script src="<?= e(asset('js/app.js')) ?>" defer></script></head><body class="kids-site"><a class="skip-link" href="#kids-main">Skip to content</a><header class="kids-header"><div class="kids-header-inner"><a class="kids-brand" href="<?= e(url('kids')) ?>">Kids Corner</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="kids-nav">Menu</button><nav id="kids-nav" class="kids-nav"><a href="<?= e(url('kids')) ?>">Home</a><a href="<?= e(url('kids/topics')) ?>">Topics</a><a href="<?= e(url('kids/categories')) ?>">Activities</a><a href="<?= e(url('kids/search')) ?>">Search</a><a href="<?= e(url()) ?>">Main site</a></nav></div></header><main id="kids-main" class="kids-main"><?= $content ?></main><footer class="kids-footer"><p>Kids Corner · Explore with a parent or carer.</p><a href="<?= e(url()) ?>">Main website</a></footer></body></html>

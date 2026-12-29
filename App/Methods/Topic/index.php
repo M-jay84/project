@@ -1,6 +1,4 @@
 <?php
 declare(strict_types=1);
-
-// Topic::index action.
-// URL parameters are available in the $params array.
-// Add the action logic here.
+use App\Libs\PublicContent;
+view('Public/topics',['pageTitle'=>'Topics','topics'=>PublicContent::topics('adult'),'section'=>'adult'],'main');

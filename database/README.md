@@ -104,3 +104,8 @@ The DB::run(), DB::lastInsertId(), DB::beginTransaction(), DB::commit() and DB::
 ## Current status
 
 The migration and PDO foundation are committed to the repository. They still need to be run and verified against the actual local MySQL/MariaDB version and PHP environment before this stage can be marked complete.
+
+
+## Later migration
+
+Migration `003_newsletter_action_tokens.sql` adds hashed, expiring action tokens for adult newsletter email confirmation and unsubscribe. Apply it after migrations 001 and 002 with the normal migration command. Do not edit the numbered migration after it has been applied.

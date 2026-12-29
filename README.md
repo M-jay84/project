@@ -371,3 +371,14 @@ The database configuration reads credentials from server environment variables. 
 The staff login, admin dashboard, staff account management, content workflow and private image upload are documented in [docs/ADMIN_AND_CMS.md](docs/ADMIN_AND_CMS.md). Provision the first administrator with `bin/create-admin.php` after running the migrations. There is no public staff registration.
 
 Scheduled publishing uses `bin/publish-scheduled.php`; configure it as a recurring CLI task after testing. See docs/ADMIN_AND_CMS.md for setup details.
+
+
+## Public website and commercial foundations
+
+The public adult website now reads published content from the shared CMS, with article, book, topic, category and search pages. The children's area at `/kids/` uses a separate layout and section-filtered queries. Public media is served through an ID-based endpoint only when attached to published content; originals remain outside the public web root. A sitemap is available at `/sitemap`.
+
+The adult shop catalogue, product administration and private PDF/EPUB/ZIP file storage are in place. Membership plans can be listed and configured, but checkout is not enabled. Stripe webhook handling is test-mode only and verifies signatures, event IDs, order totals and currency before recording a payment. Protected download links are issued after a verified test checkout event.
+
+The adult newsletter signup uses email confirmation and an unsubscribe link. Campaign drafts and external publishing queue records can be managed by staff. Buffer and YouTube provider publishing, newsletter provider delivery, live checkout, recurring subscription lifecycle, advertising delivery, print-on-demand and analytics still require separate provider integrations and testing. Children's pages do not contain shop, newsletter signup or direct purchase flows.
+
+See [Commerce and publishing integrations](docs/COMMERCE_AND_PUBLISHING.md) for route details, environment configuration and the remaining provider work.
